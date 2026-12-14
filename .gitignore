@@ -1,0 +1,24 @@
+# CMake / C++ build outputs
+build/
+build-*/
+out/
+vcpkg_installed/
+.vs/
+CMakeUserPresets.json
+
+# .NET / C# build outputs
+**/bin/
+**/obj/
+
+# Third-party large tools
+tools/xEdit/
+
+# IDE / OS / Debug artifacts
+*.user
+*.suo
+*.pdb
+*.ilk
+*.exp
+*.lib
+.DS_Store
+Thumbs.db
