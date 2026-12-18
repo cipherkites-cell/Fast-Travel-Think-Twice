@@ -35,7 +35,7 @@ namespace
         }
 
         const auto lang = [=](const char* en, const char* tr) { return FTTT::Localized(*g_config, en, tr); };
-        static const char* languages[]{ "English", "Türkçe" };
+        static const char* languages[]{ "简体中文", "Türkçe" };
         const char* testEvents[]{
             lang("Bandit toll", "Haydut geçiş ücreti"), lang("Friendly guide", "Dost rehber"),
             lang("Storm shelter", "Fırtına barınağı"), lang("Lost supplies", "Kaybolan erzak"),
@@ -162,7 +162,7 @@ namespace FTTT::Menu
         g_apiVersion = SKSEMenuFramework::GetMenuFrameworkAPIVersion();
 
         SKSEMenuFramework::SetSection("Fast Travel Think Twice");
-        SKSEMenuFramework::AddSectionItem("Settings", RenderSettings);
+        SKSEMenuFramework::AddSectionItem(FTTT::Localized(*g_config, "Settings", "Ayarlar"), RenderSettings);
         return true;
     }
 }

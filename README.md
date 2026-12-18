@@ -109,3 +109,17 @@
 1. Install SKSE64, Address Library, and SKSE Menu Framework for Skyrim SE **1.5.97** or Skyrim AE **1.6.1170** / **1.7.104**.
 2. Place `FastTravelThinkTwice.dll`, `FastTravelThinkTwice.ini`, `FastTravelThinkTwice.esp`, and `FastTravelThinkTwiceWaypoints.esp` from `dist/` into your MO2 mod folder.
 3. Enable both `FastTravelThinkTwice.esp` and `FastTravelThinkTwiceWaypoints.esp` in MO2.
+
+## 中文说明
+
+- 插件内所有玩家可见的英文文本（MCM 设置页、路费确认框、路途事件、提示通知、NPC 名称）已翻译为简体中文。
+  译文集中在 `include/ChineseText.h`（按英文原文查表，`include/Localization.h` 在 `iLanguage=0` 时返回中文），
+  源码里的英文原句保持不变，便于跟进上游更新；新增文本后重新生成该表即可。
+- INI 中 `iLanguage=0` 为中文，`iLanguage=1` 为插件自带的土耳其语。
+
+## Building
+
+Push to `main` (or a `v*` tag) and GitHub Actions builds the DLL: `.github/workflows/build.yml` clones
+CommonLibSSE-NG (commit `CLIB_COMMIT`) into `lib/`, configures with vcpkg and builds with MSVC, then packs
+`dist/` (the ready-to-install mod folder) as `FastTravelThinkTwice.zip`. Locally, pass
+`-DFTTT_COMMONLIB_SOURCE_DIR=<path to CommonLibSSE-NG>` to CMake.
