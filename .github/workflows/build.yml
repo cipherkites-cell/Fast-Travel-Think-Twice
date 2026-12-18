@@ -16,8 +16,10 @@ jobs:
     env:
       FTTT_VCPKG: ${{ github.workspace }}/vcpkg
       VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/vcpkg-cache
-      # CommonLibSSE-NG the plugin is built against (v17.0.0). CMakeLists.txt takes it through FTTT_COMMONLIB_SOURCE_DIR.
-      CLIB_COMMIT: 0048f7342416deabaa547771aa743948f993ec9a
+      # CommonLibSSE-NG the plugin is written against (v3.7.0). The sources use the 3.x API
+      # (IMessageBoxCallback::Run(Message), SkyrimVM::impl, MessageBoxData::QueueMessage, DebugNotification),
+      # which was removed in NG 4.27+. CMakeLists.txt takes it through FTTT_COMMONLIB_SOURCE_DIR.
+      CLIB_COMMIT: c4ab853d095e81e3390b282d7ba01ab2f24ebf25
     steps:
       - uses: actions/checkout@v4
 
