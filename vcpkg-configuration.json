@@ -1,6 +1,7 @@
 {
-  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg-configuration.schema.json",
-  "overlay-ports": [
-    "./lib/commonlibsse-ng/cmake/ports"
-  ]
+  "default-registry": {
+    "kind": "git",
+    "baseline": "a0400024711b283056538ac19ced80b91a83c24c",
+    "repository": "https://github.com/microsoft/vcpkg"
+  }
 }
